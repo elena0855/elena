@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>🎀 Elena - Joyeux Anniversaire</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #FF6EB4;
+            --rose: #FF3D8A;
+            --lilac: #C97FE8;
+            --gold: #FFD700;
+            --cream: #FFF5F9;
+            --deep: #3B0A45;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--cream);
+            overflow-x: hidden;
+            min-height: 100vh;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        #confetti-canvas { position: fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:999; }
+
+        .bg-shapes { position:fixed; inset:0; overflow:hidden; z-index:0; }
+        .shape { position:absolute; border-radius:50%; opacity:0.08; animation:floatShape linear infinite; will-change:transform; }
+        .shape:nth-child(1){ width:120px; height:120px; background:var(--pink); top:5%; left:5%; animation-duration:20s; }
+        .shape:nth-child(2){ width:100px; height:100px; background:var(--lilac); top:70%; left:85%; animation-duration:25s; animation-delay:-5s; }
+        .shape:nth-child(3){ width:80px;  height:80px;  background:var(--gold); top:40%; left:75%; animation-duration:18s; animation-delay:-9s; }
+        @keyframes floatShape {
+            0% { transform: translateY(0) rotate(0) }
+            50% { transform: translateY(-30px) rotate(180deg) }
+            100% { transform: translateY(0) rotate(360deg) }
+        }
+
+        .balloons { position:fixed; bottom:0; left:0; width:100%; pointer-events:none; z-index:0; display:flex; justify-content:space-around; }
+        .balloon { font-size: clamp(2rem,8vw,3rem); animation:riseUp linear infinite; opacity:0.5; }
+        .balloon:nth-child(1){ animation-duration:10s; }
+        .balloon:nth-child(2){ animation-duration:14s; animation-delay:-4s; }
+        .balloon:nth-child(3){ animation-duration:9s;  animation-delay:-7s; }
+        .balloon:nth-child(4){ animation-duration:16s; animation-delay:-2s; }
+        .balloon:nth-child(5){ animation-duration:8s;  animation-delay:-6s; }
+        @keyframes riseUp {
+            from { transform:translateY(100px); opacity:0.5; }
+            to   { transform:translateY(-110vh); opacity:0; }
+        }
+
+        .wrapper { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; padding:20px 16px 80px; gap:24px; }
+
+        .header-card {
+            background: linear-gradient(135deg, #FF6EB4, #C97FE8, #FF3D8A);
+            border-radius: 28px;
+            padding: 20px 12px 18px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(255,61,138,.3), 0 0 0 4px rgba(255,255,255,.6);
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            overflow: hidden;
+        }
+        .header-card::before {
+            content:''; position:absolute; top:-30px; right:-30px; width:100px; height:100px;
+            background:rgba(255,255,255,.12); border-radius:50%;
+        }
+        .crown { font-size: 32px; display:block; animation: bounce 1.2s ease-in-out infinite alternate; filter: drop-shadow(0 3px 6px rgba(0,0,0,.2)); }
+        @keyframes bounce {
+            from { transform:translateY(0) scale(1) }
+            to   { transform:translateY(-6px) scale(1.06) }
+        }
+
+        .name-title {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(1rem, 4.2vw, 1.7rem);
+            letter-spacing: -0.02em;
+            color: #fff;
+            text-shadow: 2px 2px 0 rgba(0,0,0,.12), 0 4px 16px rgba(0,0,0,.2);
+            line-height: 1.2;
+            margin: 6px 0 4px;
+            white-space: nowrap;
+            text-align: center;
+            display: inline-block;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .name-title .text { display:inline-block; white-space:nowrap; }
+        .typewriter-cursor { display:inline-block; width:2px; height:1em; background:#fff; margin-left:2px; vertical-align:text-bottom; animation:blink 1s step-end infinite; }
+        @keyframes blink { 50% { opacity:0; } }
+        .name-title.finished .typewriter-cursor { animation:none; opacity:0; }
+        .name-title.finished .text { animation:softGlow 2.5s ease-in-out infinite alternate; }
+        @keyframes softGlow {
+            0% { text-shadow: 0 0 4px #fff, 0 0 8px var(--gold), 0 0 12px var(--pink); }
+            100% { text-shadow: 0 0 8px #fff, 0 0 16px var(--gold), 0 0 22px var(--pink), 0 0 30px var(--lilac); }
+        }
+
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+            color: rgba(255,255,255,.92);
+            text-shadow: 1px 1px 3px rgba(0,0,0,.15);
+        }
+
+        .cake-section { display:flex; flex-direction:column; align-items:center; gap:6px; }
+        .cake {
+            font-size: 72px; animation: wiggle 2s ease-in-out infinite;
+            filter: drop-shadow(0 6px 12px rgba(255,110,180,.4));
+            cursor:pointer; transition:transform .2s;
+        }
+        .cake:active { transform:scale(1.2) rotate(-5deg); }
+        @keyframes wiggle { 0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)} }
+        .click-hint { font-size:.75rem; color:var(--lilac); font-weight:700; opacity:.85; }
+
+        .message-card {
+            background:#fff; border-radius:22px; padding:20px 16px; width:100%; max-width:420px;
+            box-shadow:0 6px 24px rgba(201,127,232,.12); border:2px solid rgba(255,110,180,.15);
+            text-align:center; animation:slideUp .8s cubic-bezier(.4,0,.2,1) .3s both;
+        }
+        @keyframes slideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+        .message-card h2 { font-family:'Dancing Script',cursive; font-size:1.6rem; color:var(--rose); margin-bottom:8px; }
+        .message-card p { font-size:.9rem; color:#555; line-height:1.6; }
+        .stars-row { font-size:1.2rem; margin:8px 0 0; letter-spacing:4px; animation:twinkle 1.5s ease-in-out infinite alternate; }
+        @keyframes twinkle { from{opacity:.6;transform:scale(.95)} to{opacity:1;transform:scale(1.05)} }
+
+        .wish-btn {
+            background:linear-gradient(135deg,var(--pink),var(--rose)); color:#fff;
+            font-family:'Quicksand',sans-serif; font-size:1.05rem; font-weight:700;
+            border:none; border-radius:50px; padding:14px 28px;
+            cursor:pointer; box-shadow:0 6px 18px rgba(255,61,138,.35);
+            letter-spacing:.03em;
+        }
+        .wish-btn:active { transform:scale(.96); }
+
+        #wishes-container { width:100%; max-width:420px; display:flex; flex-direction:column; gap:10px; }
+        .wish-bubble {
+            background:#fff; border-radius:16px; padding:14px 16px;
+            box-shadow:0 3px 12px rgba(201,127,232,.1); border-left:4px solid var(--pink);
+            animation:popIn .4s cubic-bezier(.36,1.5,.5,1) forwards; transform:scale(0);
+            display:flex; gap:10px; align-items:flex-start;
+        }
+        @keyframes popIn { to{transform:scale(1)} }
+        .wish-bubble.new-highlight { border-left-color:var(--gold); box-shadow:0 3px 18px rgba(255,215,0,.25), 0 6px 20px rgba(201,127,232,.1); }
+        .wish-avatar { width:38px; height:38px; min-width:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; color:#fff; flex-shrink:0; }
+        .wish-content { flex:1; min-width:0; }
+        .wish-bubble .wish-name { font-weight:700; color:var(--rose); font-size:.82rem; margin-bottom:3px; }
+        .wish-bubble .wish-text { color:#444; font-size:.88rem; line-height:1.45; word-wrap:break-word; }
+        .wish-bubble .wish-time { font-size:.68rem; color:#bbb; margin-top:4px; }
+        .wishes-header { width:100%; max-width:420px; display:flex; align-items:center; gap:10px; }
+        .wishes-header h3 { font-family:'Dancing Script',cursive; font-size:1.5rem; color:var(--deep); }
+        .wishes-count { background:var(--rose); color:#fff; font-size:.72rem; font-weight:700; border-radius:50px; padding:2px 9px; }
+
+        .modal-overlay { position:fixed; inset:0; background:rgba(59,10,69,.5); backdrop-filter:blur(4px); z-index:100; display:flex; align-items:center; justify-content:center; padding:20px; opacity:0; pointer-events:none; transition:opacity .3s; }
+        .modal-overlay.open { opacity:1; pointer-events:all; }
+        .modal { background:#fff; border-radius:22px; padding:24px 18px; width:100%; max-width:360px; box-shadow:0 16px 50px rgba(0,0,0,.25); transform:translateY(20px) scale(.95); transition:transform .3s; max-height:85vh; overflow-y:auto; }
+        .modal-overlay.open .modal { transform:translateY(0) scale(1); }
+        .modal h3 { font-family:'Dancing Script',cursive; font-size:1.6rem; color:var(--rose); margin-bottom:14px; text-align:center; }
+        .modal label { font-weight:700; font-size:.78rem; color:#999; display:block; margin-bottom:4px; margin-top:10px; }
+        .modal input,.modal textarea { width:100%; border:2px solid rgba(255,110,180,.25); border-radius:10px; padding:10px 12px; font-family:'Quicksand',sans-serif; font-size:.9rem; color:#333; outline:none; resize:vertical; }
+        .modal input:focus,.modal textarea:focus { border-color:var(--pink); }
+        .modal-btns { display:flex; gap:10px; margin-top:16px; }
+        .btn-send { flex:1; background:linear-gradient(135deg,var(--pink),var(--lilac)); color:#fff; border:none; border-radius:50px; padding:12px; font-family:'Quicksand',sans-serif; font-weight:700; font-size:.95rem; cursor:pointer; box-shadow:0 5px 14px rgba(201,127,232,.4); }
+        .btn-send:active { transform:scale(.96); }
+        .btn-cancel { padding:12px 16px; background:none; border:2px solid rgba(0,0,0,.08); border-radius:50px; font-family:'Quicksand',sans-serif; font-weight:600; cursor:pointer; color:#999; }
+        .btn-cancel:active { background:#f5f5f5; }
+        footer { text-align:center; font-size:.72rem; color:#bbb; padding-bottom:18px; position:relative; z-index:1; }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+    <div class="bg-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div></div>
+    <div class="balloons">
+        <span class="balloon">🎈</span><span class="balloon">🎀</span><span class="balloon">🎈</span><span class="balloon">💜</span><span class="balloon">🎈</span>
+    </div>
+
+    <div class="wrapper">
+
+        <div class="header-card">
+            <span class="crown">👑</span>
+            <div class="name-title" id="nameTitle">
+                <span class="text" id="typewriterText"></span><span class="typewriter-cursor" id="cursor"></span>
+            </div>
+            <div class="subtitle">✨ Joyeux Anniversaire ✨</div>
+        </div>
+
+        <div class="cake-section">
+            <div class="cake" id="cake">🎂</div>
+            <span class="click-hint">👆 Touche le gâteau pour les bougies !</span>
+        </div>
+
+        <div class="message-card">
+            <h2>🌸 Une journée magique 🌸</h2>
+            <p>
+                Aujourd'hui, tout l'univers célèbre ton existence, Elena.<br>
+                Que chaque instant soit rempli de rires, de surprises,<br>
+                et de tout ce qui fait briller ton cœur. 🎀<br>
+                Tu mérites tout le bonheur du monde ! 🌟
+            </p>
+            <div class="stars-row">⭐🌟✨💫⭐</div>
+        </div>
+
+        <button class="wish-btn" id="openModal">🎁 Envoyer mes vœux à Elena</button>
+
+        <div class="wishes-header">
+            <h3>💌 Vœux reçus</h3>
+            <span class="wishes-count" id="wishCount">0</span>
+        </div>
+        <div id="wishes-container"></div>
+
+    </div>
+
+    <footer>Fait avec 💖 pour Elena</footer>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <h3>🎀 Mes vœux pour Elena</h3>
+            <label>TON PRÉNOM</label>
+            <input type="text" id="inputName" placeholder="Sophie, Maman…" maxlength="40" autocomplete="off">
+            <label>TON MESSAGE</label>
+            <textarea id="inputMessage" rows="4" placeholder="Écris ton plus beau message 🌸" maxlength="300"></textarea>
+            <div class="modal-btns">
+                <button class="btn-cancel" id="closeModal">Annuler</button>
+                <button class="btn-send" id="sendWish">Envoyer 🎉</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---------- CONFETTI & BURST ----------
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [], animFrame;
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        resize(); window.addEventListener('resize', resize);
+        const COLORS = ['#FF6EB4','#C97FE8','#FFD700','#FF3D8A','#A8F0D8','#fff'];
+        const AVATAR_COLORS = ['#FF6EB4','#FF3D8A','#C97FE8','#E873B0','#FF9EC8','#D060B0','#B840E0','#FF5080','#E090D0','#FF7090'];
+
+        function spawnParticles(n=60) {
+            for(let i=0;i<n;i++) particles.push({
+                x:Math.random()*canvas.width, y:-10, r:Math.random()*5+2,
+                color:COLORS[Math.floor(Math.random()*COLORS.length)],
+                speed:Math.random()*2+1, angle:0, shape:Math.random()>.5?'circle':'rect'
+            });
+        }
+        function drawParticles() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            particles.forEach(p=>{
+                ctx.beginPath(); ctx.fillStyle=p.color; ctx.globalAlpha=.7;
+                if(p.shape==='circle') ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+                else { ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.angle); ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r); ctx.restore(); }
+                ctx.fill();
+            });
+            ctx.globalAlpha=1;
+        }
+        function updateParticles() {
+            particles = particles.filter(p=>p.y<canvas.height+20);
+            particles.forEach(p=>{p.y+=p.speed; p.x+=Math.sin(p.angle)*1; p.angle+=.02;});
+        }
+        function animateConfetti() {
+            if(!particles.length){ cancelAnimationFrame(animFrame); return; }
+            drawParticles(); updateParticles();
+            animFrame = requestAnimationFrame(animateConfetti);
+        }
+        function launchConfetti(n=60) { cancelAnimationFrame(animFrame); spawnParticles(n); animateConfetti(); }
+        window.addEventListener('load', ()=>launchConfetti(100));
+
+        const styleSheet = document.createElement("style");
+        styleSheet.textContent = `@keyframes burstAnim {0%{transform:scale(0) rotate(0);opacity:1}60%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(1.8) rotate(360deg);opacity:0}}`;
+        document.head.appendChild(styleSheet);
+        function spawnBurst(x,y,emojis) {
+            emojis.forEach(e=>{
+                const el=document.createElement('span');
+                el.style.cssText=`position:fixed;pointer-events:none;z-index:200;font-size:1.3rem;animation:burstAnim .8s ease-out forwards;left:${x}px;top:${y}px;`;
+                el.textContent=e; document.body.appendChild(el); setTimeout(()=>el.remove(),900);
+            });
+        }
+
+        // ---------- CAKE ----------
+        const cake = document.getElementById('cake');
+        let blown = false;
+        cake.addEventListener('click', ()=>{
+            if(!blown){
+                cake.textContent='🎉'; blown=true;
+                launchConfetti(150);
+                const rect=cake.getBoundingClientRect();
+                spawnBurst(rect.left+rect.width/2, rect.top, ['🎊','✨','🌟','💥','🎈']);
+                setTimeout(()=>{ cake.textContent='🎂'; blown=false; },3000);
+            }
+        });
+
+        // ---------- TYPEWRITER ----------
+        const fullName = "ELENA NOUDJINLODO";
+        const typewriterText = document.getElementById('typewriterText');
+        const nameContainer = document.getElementById('nameTitle');
+        function startTypewriter() {
+            typewriterText.textContent = '';
+            nameContainer.classList.remove('finished');
+            let i=0;
+            const interval = setInterval(()=>{
+                if(i < fullName.length) {
+                    typewriterText.textContent += fullName.charAt(i);
+                    i++;
+                    if(i%3===0 || i===fullName.length) {
+                        const rect = typewriterText.getBoundingClientRect();
+                        spawnBurst(rect.left+rect.width, rect.top+rect.height/2, ['✨']);
+                    }
+                } else {
+                    clearInterval(interval);
+                    nameContainer.classList.add('finished');
+                    launchConfetti(80);
+                    const rect = nameContainer.getBoundingClientRect();
+                    spawnBurst(rect.left+rect.width/2, rect.top+rect.height/2, ['🎉','🎊','💖','🌟','👑']);
+                }
+            }, 100);
+        }
+        window.addEventListener('load', ()=> setTimeout(startTypewriter, 500));
+        nameContainer.addEventListener('click', startTypewriter);
+
+        // ---------- STOCKAGE LOCAL ----------
+        const STORAGE_KEY = 'elena_birthday_wishes';
+        function loadWishesFromStorage() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                try { return JSON.parse(stored); } catch(e) { return []; }
+            }
+            return [];
+        }
+        function saveWishesToStorage(wishesArray) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(wishesArray));
+        }
+
+        // ---------- GESTION DES VŒUX ----------
+        const modalOverlay = document.getElementById('modalOverlay');
+        document.getElementById('openModal').addEventListener('click', ()=> modalOverlay.classList.add('open'));
+        document.getElementById('closeModal').addEventListener('click', ()=> modalOverlay.classList.remove('open'));
+        modalOverlay.addEventListener('click', e=>{ if(e.target===modalOverlay) modalOverlay.classList.remove('open'); });
+
+        const wishesContainer = document.getElementById('wishes-container');
+        const wishCountEl = document.getElementById('wishCount');
+        let wishCount = 0;
+        let wishesData = loadWishesFromStorage(); // tableau [{name, text, time}]
+
+        function getAvatarColor(name) {
+            let hash=0; for(let i=0;i<name.length;i++) hash=name.charCodeAt(i)+((hash<<5)-hash);
+            return AVATAR_COLORS[Math.abs(hash)%AVATAR_COLORS.length];
+        }
+        function getInitial(name) {
+            const match=name.trim().match(/[A-Za-zÀ-ÿ]/);
+            return match ? match[0].toUpperCase() : name.trim().charAt(0).toUpperCase() || '?';
+        }
+
+        function renderWish(name, text, time, prepend = false) {
+            const bubble = document.createElement('div');
+            bubble.className = 'wish-bubble';
+            const color = getAvatarColor(name);
+            const initial = getInitial(name);
+            bubble.innerHTML = `
+                <div class="wish-avatar" style="background:${color};">${initial}</div>
+                <div class="wish-content">
+                    <div class="wish-name">🌸 ${name}</div>
+                    <div class="wish-text">${text}</div>
+                    <div class="wish-time">${time}</div>
+                </div>`;
+            if (prepend && wishesContainer.firstChild) {
+                wishesContainer.insertBefore(bubble, wishesContainer.firstChild);
+            } else {
+                wishesContainer.appendChild(bubble);
+            }
+            return bubble;
+        }
+
+        // Charger tous les vœux sauvegardés au démarrage
+        function loadAllWishes() {
+            wishesContainer.innerHTML = '';
+            wishesData.forEach(w => renderWish(w.name, w.text, w.time, false));
+            wishCount = wishesData.length;
+            wishCountEl.textContent = wishCount;
+        }
+
+        function addWish(name, text, highlight = false) {
+            const now = new Date();
+            const time = now.toLocaleString('fr-FR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+            const wishObj = { name, text, time };
+            wishesData.push(wishObj);
+            saveWishesToStorage(wishesData);
+            const bubble = renderWish(name, text, time, true);
+            if (highlight) {
+                bubble.classList.add('new-highlight');
+                setTimeout(() => bubble.classList.remove('new-highlight'), 2500);
+            }
+            wishCount++;
+            wishCountEl.textContent = wishCount;
+            return bubble;
+        }
+
+        // Envoyer un nouveau vœu
+        document.getElementById('sendWish').addEventListener('click', ()=>{
+            const name = document.getElementById('inputName').value.trim() || 'Un(e) ami(e)';
+            const msg = document.getElementById('inputMessage').value.trim();
+            if(!msg){ document.getElementById('inputMessage').focus(); return; }
+            const newBubble = addWish(name, msg, true);
+            launchConfetti(80);
+            const rect = newBubble.getBoundingClientRect();
+            spawnBurst(rect.left+rect.width/2, rect.top+rect.height/2, ['🎉','🎊','🌟','💖','🎀']);
+            document.getElementById('inputName').value = '';
+            document.getElementById('inputMessage').value = '';
+            modalOverlay.classList.remove('open');
+            setTimeout(()=> newBubble.scrollIntoView({behavior:'smooth',block:'center'}), 200);
+        });
+
+        // Chargement initial
+        loadAllWishes();
+
+        document.addEventListener('keydown', e=>{ if(e.key==='Escape') modalOverlay.classList.remove('open'); });
+    </script>
+</body>
+</html>
